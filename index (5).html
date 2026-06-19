@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brew & Co. – Coffee Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset ─────────────────────────────────────── */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ─── Color & Font Variables ──────────────────── */
+    :root {
+      --brown-dark:  #2C1A0E;
+      --brown-mid:   #5C3317;
+      --caramel:     #C47D2B;
+      --cream:       #FAF5EE;
+      --white:       #FFFFFF;
+      --gray-text:   #7A6A5A;
+
+      --font-display: 'Playfair Display', serif;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    /* ─── Base ───────────────────────────────────── */
+    body {
+      font-family: var(--font-body);
+      background-color: var(--cream);
+      color: var(--brown-dark);
+    }
+
+    /* ─── NAV ────────────────────────────────────── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background-color: var(--brown-dark);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--caramel);
+      letter-spacing: 2px;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--caramel);
+    }
+
+    /* ─── HERO ───────────────────────────────────── */
+    .hero {
+      background-color: var(--brown-dark);
+      color: var(--cream);
+      text-align: center;
+      padding: 100px 20px 80px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 62px;
+      line-height: 1.15;
+      max-width: 700px;
+      margin: 0 auto 24px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--caramel);
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--gray-text);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+      color: #c4b8a8;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      background-color: var(--caramel);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--brown-mid);
+    }
+
+    /* ─── ABOUT ──────────────────────────────────── */
+    .about {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      padding: 80px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: 14px;
+    }
+
+    .about-text h2 {
+      font-family: var(--font-display);
+      font-size: 38px;
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .about-text p {
+      color: var(--gray-text);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .about-card {
+      flex: 1;
+      background-color: var(--brown-dark);
+      color: var(--cream);
+      border-radius: 8px;
+      padding: 50px 40px;
+      text-align: center;
+    }
+
+    .about-card .big-number {
+      font-family: var(--font-display);
+      font-size: 72px;
+      color: var(--caramel);
+      line-height: 1;
+    }
+
+    .about-card .big-label {
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #c4b8a8;
+      margin-top: 8px;
+    }
+
+    .about-card hr {
+      border: none;
+      border-top: 1px solid #3e2b1a;
+      margin: 28px 0;
+    }
+
+    /* ─── MENU ───────────────────────────────────── */
+    .menu {
+      background-color: var(--brown-dark);
+      padding: 80px 60px;
+      text-align: center;
+    }
+
+    .menu h2 {
+      font-family: var(--font-display);
+      font-size: 40px;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .menu .subtitle {
+      color: #a89880;
+      font-size: 14px;
+      margin-bottom: 50px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .menu-card {
+      background-color: #3a2010;
+      border-radius: 8px;
+      padding: 36px 28px;
+      text-align: left;
+      transition: transform 0.2s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .menu-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .menu-card h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .menu-card p {
+      font-size: 13px;
+      color: #a89880;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .menu-price {
+      font-size: 18px;
+      color: var(--caramel);
+      font-weight: 500;
+    }
+
+    /* ─── VISIT ──────────────────────────────────── */
+    .visit {
+      padding: 80px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 60px;
+      align-items: flex-start;
+    }
+
+    .visit-info {
+      flex: 1;
+    }
+
+    .visit-info h2 {
+      font-family: var(--font-display);
+      font-size: 38px;
+      margin-bottom: 20px;
+    }
+
+    .visit-item {
+      margin-bottom: 22px;
+    }
+
+    .visit-item .visit-title {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: 6px;
+    }
+
+    .visit-item p {
+      color: var(--gray-text);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .map-placeholder {
+      flex: 1;
+      background-color: #e8ddd0;
+      border-radius: 8px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: var(--caramel);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────── */
+    footer {
+      background-color: var(--brown-dark);
+      color: #a89880;
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    footer span {
+      color: var(--caramel);
+    }
+
+    /* ─── Smooth Theme Transition ───────────────── */
+    body, nav, .hero, .menu, footer, .about-card, .menu-card, .map-placeholder {
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* ─── Page Load: Fade In ─────────────────────── */
+    body {
+      animation: fadeInPage 0.8s ease;
+    }
+
+    @keyframes fadeInPage {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Hero Text Slide In ─────────────────────── */
+    .hero-eyebrow {
+      animation: slideDown 0.7s ease 0.1s both;
+    }
+
+    .hero h1 {
+      animation: slideDown 0.7s ease 0.25s both;
+    }
+
+    .hero p {
+      animation: slideDown 0.7s ease 0.4s both;
+    }
+
+    .hero .btn {
+      animation: slideDown 0.7s ease 0.55s both;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Menu Cards Scroll Fade ─────────────────── */
+    .menu-card {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.5s ease, transform 0.5s ease, background-color 0.4s ease;
+    }
+
+    .menu-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── About Card Pop ──────────────────────────── */
+    .about-card {
+      animation: popIn 0.6s ease 0.3s both;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* ─── Button Pulse ────────────────────────────── */
+    .btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.15);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .btn:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* ─── Nav Logo Glow ───────────────────────────── */
+    .nav-logo {
+      transition: letter-spacing 0.3s ease;
+    }
+
+    .nav-logo:hover {
+      letter-spacing: 5px;
+    }
+
+    /* ─── Dark / Light Mode ──────────────────────── */
+    body.light-mode {
+      --brown-dark:  #FAF5EE;
+      --brown-mid:   #e0d5c5;
+      --caramel:     #B36A1A;
+      --cream:       #FFFFFF;
+      --gray-text:   #5a4a3a;
+    }
+
+    body.light-mode nav,
+    body.light-mode .hero,
+    body.light-mode .menu,
+    body.light-mode footer {
+      background-color: #F0E6D6;
+    }
+
+    body.light-mode .hero h1,
+    body.light-mode .hero p,
+    body.light-mode .menu h2 {
+      color: #2C1A0E;
+    }
+
+    body.light-mode .about-card {
+      background-color: #e0d5c5;
+      color: #2C1A0E;
+    }
+
+    body.light-mode .about-card .big-label {
+      color: #5a4a3a;
+    }
+
+    body.light-mode .about-card hr {
+      border-top-color: #c8b8a0;
+    }
+
+    body.light-mode .menu-card {
+      background-color: #e8ddd0;
+    }
+
+    body.light-mode .menu-card h3 {
+      color: #2C1A0E;
+    }
+
+    body.light-mode .menu-card p {
+      color: #5a4a3a;
+    }
+
+    body.light-mode .nav-logo {
+      color: var(--caramel);
+    }
+
+    body.light-mode .nav-links a {
+      color: #2C1A0E;
+    }
+
+    body.light-mode footer {
+      color: #5a4a3a;
+    }
+
+    body.light-mode .map-placeholder {
+      background-color: #d4c4b0;
+    }
+
+    /* ─── Toggle Button ───────────────────────────── */
+    #theme-toggle {
+      background: none;
+      border: 1.5px solid var(--caramel);
+      color: var(--caramel);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-left: 30px;
+      letter-spacing: 0.5px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    #theme-toggle:hover {
+      background-color: var(--caramel);
+      color: white;
+    }
+
+    /* ─── Responsive ─────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 38px; }
+      .about { flex-direction: column; padding: 50px 24px; }
+      .menu { padding: 50px 24px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .visit { flex-direction: column; padding: 50px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <div class="nav-logo">BREW & CO.</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit Us</a>
+      <button id="theme-toggle" onclick="toggleTheme()">☀️ Light Mode</button>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <p class="hero-eyebrow">Karachi's Favourite Cup</p>
+    <h1>Every sip tells <em>a story</em> worth savouring.</h1>
+    <p>Handcrafted coffee, warm ambiance, and a corner of calm in a busy city.</p>
+    <a href="#menu" class="btn">Explore Our Menu</a>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section class="about" id="about">
+    <div class="about-text">
+      <p class="section-label">Our Story</p>
+      <h2>Roasted with care,<br>served with love.</h2>
+      <p>
+        Brew & Co. started in 2018 with one simple idea: that a great cup of coffee can make your whole day better. We source our beans directly from farmers in Ethiopia and Colombia, roast them in small batches, and brew every order fresh — just for you.
+      </p>
+    </div>
+    <div class="about-card">
+      <div class="big-number">6+</div>
+      <div class="big-label">Years Brewing</div>
+      <hr />
+      <div class="big-number">50k+</div>
+      <div class="big-label">Happy Customers</div>
+      <hr />
+      <div class="big-number">3</div>
+      <div class="big-label">Locations in Karachi</div>
+    </div>
+  </section>
+
+  <!-- ── MENU ── -->
+  <section class="menu" id="menu">
+    <p class="section-label" style="color: var(--caramel);">What We Serve</p>
+    <h2>Our Bestsellers</h2>
+    <p class="subtitle">Simple ingredients, extraordinary taste.</p>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-icon">☕</div>
+        <h3>Classic Espresso</h3>
+        <p>A rich, bold shot pulled from our single-origin Ethiopian roast.</p>
+        <div class="menu-price">Rs. 350</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-icon">🥛</div>
+        <h3>Caramel Latte</h3>
+        <p>Smooth espresso with steamed milk and house-made caramel drizzle.</p>
+        <div class="menu-price">Rs. 550</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-icon">🧋</div>
+        <h3>Cold Brew</h3>
+        <p>Steeped for 18 hours, served over ice — naturally sweet and smooth.</p>
+        <div class="menu-price">Rs. 600</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-icon">🍫</div>
+        <h3>Mocha</h3>
+        <p>Espresso meets Belgian dark chocolate in this café favourite.</p>
+        <div class="menu-price">Rs. 580</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-icon">🌿</div>
+        <h3>Matcha Latte</h3>
+        <p>Ceremonial-grade matcha whisked into creamy oat milk.</p>
+        <div class="menu-price">Rs. 620</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-icon">🥐</div>
+        <h3>Butter Croissant</h3>
+        <p>Freshly baked every morning, flaky and golden — perfect with coffee.</p>
+        <div class="menu-price">Rs. 280</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── VISIT ── -->
+  <section class="visit" id="visit">
+    <div class="visit-info">
+      <p class="section-label">Find Us</p>
+      <h2>Come visit us.</h2>
+
+      <div class="visit-item">
+        <p class="visit-title">Address</p>
+        <p>Shop 4, Zamzama Boulevard,<br>Phase 5, DHA, Karachi.</p>
+      </div>
+      <div class="visit-item">
+        <p class="visit-title">Opening Hours</p>
+        <p>Monday – Friday: 8am – 10pm<br>Saturday – Sunday: 9am – 11pm</p>
+      </div>
+      <div class="visit-item">
+        <p class="visit-title">Contact</p>
+        <p>📞 0300-1234567<br>📧 hello@brewandco.pk</p>
+      </div>
+    </div>
+    <div class="map-placeholder">📍</div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>© 2024 <span>Brew & Co.</span> — Karachi's favourite cup. Made with ☕ & love.</p>
+  </footer>
+
+  <!-- ── JAVASCRIPT: Scroll Animations ── -->
+  <script>
+    // Menu cards ko scroll par fade-in karo
+    const cards = document.querySelectorAll('.menu-card');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Har card thodi der baad aaye (stagger effect)
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
+
+  <!-- ── JAVASCRIPT: Dark / Light Mode ── -->
+  <script>
+    // Pehle check karo: kya user ne pehle koi theme choose ki thi?
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      document.body.classList.add('light-mode');
+      document.getElementById('theme-toggle').textContent = '🌙 Dark Mode';
+    }
+
+    function toggleTheme() {
+      const body = document.body;
+      const btn = document.getElementById('theme-toggle');
+
+      // Agar light mode hai toh dark karo, warna light karo
+      if (body.classList.contains('light-mode')) {
+        body.classList.remove('light-mode');
+        btn.textContent = '☀️ Light Mode';
+        localStorage.setItem('theme', 'dark'); // Save karo
+      } else {
+        body.classList.add('light-mode');
+        btn.textContent = '🌙 Dark Mode';
+        localStorage.setItem('theme', 'light'); // Save karo
+      }
+    }
+  </script>
+
+</body>
+</html>
